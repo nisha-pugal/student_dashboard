@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<div class="bg-indigo-600 text-white p-4 flex justify-between">
+    <h1 class="text-2xl font-bold">Admin Dashboard</h1>
+    <a href="/logout" class="bg-red-500 px-4 py-2 rounded-lg">Logout</a>
+</div>
+
+<div class="p-6">
+    <h2 class="text-xl font-semibold mb-4">Student List</h2>
+
+    <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+        <input type="text" id="searchInput"
+placeholder="Search student..."
+class="border p-2 rounded-xl mb-4 w-64"
+onkeyup="searchStudent()">
+        <table class="w-full text-left">
+            <thead class="bg-indigo-500 text-white">
+                <tr>
+                    <th class="p-3">ID</th>
+                    <th class="p-3">Name</th>
+                    <th class="p-3">Marks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr class="border-b hover:bg-gray-100">
+                    <td class="p-3">{{ student.id }}</td>
+                    <td class="p-3">{{ student.name }}</td>
+                    <td class="p-3">{{ student.marks }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function searchStudent() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let rows = document.querySelectorAll("table tr");
+
+  rows.forEach((row, index) => {
+    if(index === 0) return; // Skip header row
+
+    row.style.display =
+      row.innerText.toLowerCase().includes(input)
+      ? ""
+      : "none";
+  });
+}
+</script>
+</body>
+</html>

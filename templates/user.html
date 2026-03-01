@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+body{
+    font-family: 'Poppins', sans-serif;
+}
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-indigo-100 to-purple-200 min-h-screen flex items-center justify-center">
+
+<div class="w-full max-w-3xl bg-white shadow-2xl rounded-2xl p-8">
+
+    <h1 class="text-3xl font-bold text-center text-indigo-700 mb-6">
+        USER DASHBOARD
+    </h1>
+
+    <!-- LOGIN SECTION -->
+    <div id="loginSection" class="space-y-4">
+
+        <input type="text" id="rollno" placeholder="Enter Roll No"
+            class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-400">
+
+        <input type="text" id="name" placeholder="Enter Name"
+            class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-400">
+
+        <button onclick="login()"
+            class="w-full bg-indigo-600 text-white p-3 rounded-lg hover:bg-indigo-700 transition">
+            Login
+        </button>
+
+        <p id="error" class="text-red-500 text-center hidden">Invalid Details ❌</p>
+
+    </div>
+
+    <!-- STUDENT DETAILS -->
+    <div id="studentDetails" class="hidden mt-6">
+
+        <div class="bg-indigo-50 p-6 rounded-xl shadow-inner">
+
+            <h2 class="text-2xl font-semibold text-indigo-800 mb-4">Student Details</h2>
+
+            <table class="w-full text-left">
+                <tbody id="detailsTable"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Sample Student Data (Later Admin page la store panna mudiyum)
+let students = [
+    {
+        rollno: "101",
+        name: "Nisha",
+        department: "BCA",
+        python: 90,
+        java: 85,
+        dbms: 88,
+        maths: 92,
+        attendance: 80
+    },
+    {
+        rollno: "102",
+        name: "Arun",
+        department: "BSc CS",
+        python: 70,
+        java: 75,
+        dbms: 65,
+        maths: 60,
+        attendance: 60
+    }
+];
+
+function login(){
+
+    let roll = document.getElementById("rollno").value.trim();
+    let name = document.getElementById("name").value.trim();
+
+    let student = students.find(s => 
+        s.rollno === roll && s.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if(student){
+
+        document.getElementById("loginSection").classList.add("hidden");
+        document.getElementById("studentDetails").classList.remove("hidden");
+
+        showDetails(student);
+
+    } else {
+        document.getElementById("error").classList.remove("hidden");
+    }
+
+}
+
+function showDetails(student){
+
+    let total = student.python + student.java + student.dbms + student.maths;
+    let percentage = (total / 4).toFixed(2);
+    let result = percentage >= 40 ? "Pass" : "Fail";
+    let grade = percentage >= 90 ? "A+" :
+                percentage >= 75 ? "A" :
+                percentage >= 60 ? "B" :
+                percentage >= 40 ? "C" : "F";
+
+    let table = `
+        <tr><td class="py-2 font-medium">Roll No</td><td>${student.rollno}</td></tr>
+        <tr><td class="py-2 font-medium">Name</td><td>${student.name}</td></tr>
+        <tr><td class="py-2 font-medium">Department</td><td>${student.department}</td></tr>
+        <tr><td class="py-2 font-medium">Python</td><td>${student.python}</td></tr>
+        <tr><td class="py-2 font-medium">Java</td><td>${student.java}</td></tr>
+        <tr><td class="py-2 font-medium">DBMS</td><td>${student.dbms}</td></tr>
+        <tr><td class="py-2 font-medium">Maths</td><td>${student.maths}</td></tr>
+
+        <tr class="bg-indigo-100 font-semibold">
+            <td class="py-2">Total</td><td>${total}</td>
+        </tr>
+
+        <tr class="bg-green-100 font-semibold">
+            <td class="py-2">Percentage</td><td>${percentage}%</td>
+        </tr>
+
+        <tr><td class="py-2 font-medium">Grade</td><td>${grade}</td></tr>
+        <tr><td class="py-2 font-medium">Result</td><td>${result}</td></tr>
+
+        <tr>
+            <td class="py-2 font-medium">Attendance</td>
+            <td>
+                <div class="w-full bg-gray-200 rounded-full h-4">
+                    <div class="bg-indigo-600 h-4 rounded-full text-xs text-white text-center"
+                        style="width:${student.attendance}%">
+                        ${student.attendance}%
+                    </div>
+                </div>
+            </td>
+        </tr>
+    `;
+
+    document.getElementById("detailsTable").innerHTML = table;
+
+}
+
+</script>
+
+</body>
+</html>

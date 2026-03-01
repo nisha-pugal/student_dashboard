@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Student Performance Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>College Student Performance Analysis</h1>
+
+    <form method="POST">
+
+        <input type="text" name="reg_no" placeholder="Register Number" required>
+        <input type="text" name="name" placeholder="Student Name" required>
+        <input type="text" name="department" placeholder="Department" required>
+        <input type="number" name="semester" placeholder="Semester" required>
+
+        <h3>Enter Marks</h3>
+
+        <input type="number" name="subject1" placeholder="Subject 1 Marks" required>
+        <input type="number" name="subject2" placeholder="Subject 2 Marks" required>
+        <input type="number" name="subject3" placeholder="Subject 3 Marks" required>
+
+        <button type="submit">Analyze Performance</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
